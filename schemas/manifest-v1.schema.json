@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://counterseal.dev/schema/manifest-v1.json",
+  "title": "CounterSeal Manifest v1",
+  "type": "object",
+  "required": ["version", "subject", "evidence", "claims"],
+  "properties": {
+    "version": {"const": 1},
+    "subject": {"type": "object", "required": ["id"], "properties": {"id": {"type": "string", "minLength": 1}, "type": {"type": "string"}, "ref": {"type": "string"}}, "additionalProperties": true},
+    "policy": {"type": "object", "properties": {"required_kinds": {"type": "array", "items": {"type": "string"}}, "max_evidence_age_days": {"type": "integer", "minimum": 0}}, "additionalProperties": true},
+    "evidence": {"type": "array", "items": {"type": "object", "required": ["id", "path"], "properties": {"id": {"type": "string"}, "path": {"type": "string"}, "media_type": {"type": "string"}, "producer": {"type": "string"}, "collected_at": {"type": ["string", "null"]}, "digest": {"type": ["string", "null"]}, "relation": {"enum": ["supports", "contradicts"]}}, "additionalProperties": true}},
+    "claims": {"type": "array", "items": {"type": "object", "required": ["id", "statement", "kind", "evidence_ids"], "properties": {"id": {"type": "string"}, "statement": {"type": "string"}, "kind": {"type": "string"}, "evidence_ids": {"type": "array", "items": {"type": "string"}}, "relation": {"type": "string"}}, "additionalProperties": true}},
+    "approvals": {"type": "array", "items": {"type": "object"}}
+  },
+  "additionalProperties": false
+}

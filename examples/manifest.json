@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "subject": {
+    "id": "checkout-agent-2026-08-28",
+    "type": "ai-release",
+    "ref": "refs/pull/42/merge"
+  },
+  "policy": {
+    "required_kinds": ["quality", "security"],
+    "max_evidence_age_days": 30
+  },
+  "evidence": [
+    {
+      "id": "regression-tests",
+      "path": "tests.json",
+      "media_type": "application/json",
+      "producer": "pytest",
+      "collected_at": "2026-08-28T09:00:00Z"
+    },
+    {
+      "id": "security-scan",
+      "path": "security.json",
+      "media_type": "application/json",
+      "producer": "actiongauge",
+      "collected_at": "2026-08-28T09:05:00Z"
+    }
+  ],
+  "claims": [
+    {
+      "id": "quality-regression",
+      "statement": "The checkout agent preserves the regression suite contract.",
+      "kind": "quality",
+      "evidence_ids": ["regression-tests"]
+    },
+    {
+      "id": "security-posture",
+      "statement": "The change introduces no blocking security findings in the checked policy surface.",
+      "kind": "security",
+      "evidence_ids": ["security-scan"]
+    }
+  ],
+  "approvals": [
+    {"by": "maintainer", "at": "2026-08-28T10:00:00Z", "scope": "manifest"}
+  ]
+}
